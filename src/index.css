@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Fraunces', Georgia, serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+    --bg-espresso: #120e0c;
+    --bg-charcoal: #1c1714;
+    --bg-cream: #f7f4ee;
+    --bg-surface: #ffffff;
+    --border-hairline: #e4ddd2;
+    --text-ink: #1a1512;
+    --text-muted: #5e544c;
+    --accent-amber: #b45309;
+    --accent-crema: #d48c46;
+    --accent-sage: #15803d;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: auto;
+  }
+
+  h1, h2, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono-tabular {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #efeae0;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c7bdb0;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #9f9282;
+}
+
+/* Accessible focus outlines */
+:focus-visible {
+  outline: 2px solid #b45309;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html.has-spatial-cursor,
+  html.has-spatial-cursor body,
+  html.has-spatial-cursor a,
+  html.has-spatial-cursor button,
+  html.has-spatial-cursor [role="button"],
+  html.has-spatial-cursor select {
+    cursor: none !important;
+  }
+}
+
